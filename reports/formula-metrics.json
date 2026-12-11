@@ -1,0 +1,272 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-11T00:10:08.206Z",
+    "base": "http://127.0.0.1:8770",
+    "viewportCssPx": 390,
+    "fontBudgetMs": 500,
+    "chromium": "/home/node/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
+  },
+  "runs": {
+    "f1_short": {
+      "firstReadyMs": 294,
+      "wallFirstPaintMs": 729,
+      "switchReadyMs": 30,
+      "payloadBytes": 503,
+      "formulaRequests": 0,
+      "coldBundle": [
+        {
+          "file": "index-lUxpJ_Kw.js",
+          "transferSize": 230994,
+          "encodedBodySize": 230694,
+          "decodedBodySize": 230694
+        },
+        {
+          "file": "index-DXN75Aak.css",
+          "transferSize": 19555,
+          "encodedBodySize": 19255,
+          "decodedBodySize": 19255
+        }
+      ],
+      "normal": {
+        "docScrollWidth": 390,
+        "fracsOk": true
+      },
+      "large": {
+        "docScrollWidth": 390,
+        "fracsOk": true
+      },
+      "screenshot": "reports/screenshots/f1-01-a7-large.png"
+    },
+    "f2_long": {
+      "c19FirstReadyMs": 90,
+      "d19FirstReadyMs": 31,
+      "fontSwitchWaitsMs": [
+        31,
+        30,
+        28,
+        27,
+        28,
+        28
+      ],
+      "fontSwitchMaxMs": 31,
+      "fontSwitchAvgMs": 29,
+      "d19SwitchWaitsMs": [
+        32,
+        32
+      ],
+      "revisitC19": {
+        "clickT": 1950,
+        "readyT": 2009,
+        "waitMs": 60,
+        "mountToPaintMs": 28
+      },
+      "payloadBytes": {
+        "C19": 2514,
+        "D19": 1985,
+        "A7": 503
+      },
+      "payloadTotalBytes": 5002,
+      "bundle": [
+        {
+          "file": "index-lUxpJ_Kw.js",
+          "transferSize": 0,
+          "encodedBodySize": 230694,
+          "decodedBodySize": 230694,
+          "fromCache": true
+        },
+        {
+          "file": "index-DXN75Aak.css",
+          "transferSize": 0,
+          "encodedBodySize": 19255,
+          "decodedBodySize": 19255,
+          "fromCache": true
+        }
+      ],
+      "lightbox": {
+        "docScrollWidth": 390,
+        "trackScrollWidth": 824,
+        "boardClientWidth": 362,
+        "fullLengthScrollable": true,
+        "steps": 3,
+        "answerTop": 2098,
+        "answerWidth": 332,
+        "bodyLocked": true,
+        "focusOnClose": true
+      },
+      "answerBefore": {
+        "top": 2098,
+        "width": 332,
+        "disabled": false
+      },
+      "answerAfter": {
+        "top": 2098,
+        "width": 332
+      },
+      "c19Leads": [
+        "原式",
+        "续行①",
+        "续行②"
+      ],
+      "d19Leads": [
+        "原式",
+        "续行① · 两边同乘 x",
+        "续行②",
+        "续行③ · 两边同乘 9/5"
+      ],
+      "d19Connectors": [
+        null,
+        "=",
+        "=",
+        "="
+      ],
+      "screenshots": [
+        "f2-01-c19-font-cycling.png",
+        "f2-02-d19-xlarge.png",
+        "f2-03-quick-switch-final-d19.png",
+        "f2-04-fullview-open.png"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "F1 视口宽度为 390 CSS 像素",
+      "pass": true,
+      "detail": "390"
+    },
+    {
+      "name": "F1 短式首个正确排版等待 ≤500ms",
+      "pass": true,
+      "detail": "{\"firstReadyMs\":294,\"wallFirstPaintMs\":729}"
+    },
+    {
+      "name": "F1 改一次字号后完整公式可读 ≤500ms",
+      "pass": true,
+      "detail": "{\"switchReadyMs\":30}"
+    },
+    {
+      "name": "F1 标准/大字下正文均无横向溢出",
+      "pass": true,
+      "detail": "{\"normal\":{\"docSW\":390,\"boardOverflow\":false},\"large\":{\"docSW\":390,\"boardOverflow\":false},\"overflowers\":[]}"
+    },
+    {
+      "name": "F1 两个分数分子在自身分数线上、分母在其下（两档字号）",
+      "pass": true,
+      "detail": "{\"normal\":[{\"depth\":0,\"numAboveOwnBar\":true,\"denBelowOwnBar\":true,\"numText\":\"3\",\"denText\":\"5\"},{\"depth\":0,\"numAboveOwnBar\":true,\"denBelowOwnBar\":true,\"numText\":\"6\",\"denText\":\"10\"}],\"large\":[{\"depth\":0,\"numAboveOwnBar\":true,\"denBelowOwnBar\":true,\"numText\":\"3\",\"denText\":\"5\"},{\"depth\":0,\"numAboveOwnBar\":true,\"denBelowOwnBar\":true,\"numText\":\"6\",\"denText\":\"10\"}]}"
+    },
+    {
+      "name": "F1 分数归属文本为 3/5 与 6/10",
+      "pass": true,
+      "detail": "[{\"num\":\"3\",\"den\":\"5\"},{\"num\":\"6\",\"den\":\"10\"}]"
+    },
+    {
+      "name": "F1 答案框可聚焦、未禁用且草稿写入公式独立键",
+      "pass": true,
+      "detail": "{\"focusOnAnswer\":true,\"answerDisabled\":false,\"draftKey\":\"短式轮作答：3/5 = 6/10，同乘 2，比值都是 0.6。\"}"
+    },
+    {
+      "name": "F1 短式卡不提供横看全长入口",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "F1 公式数据无独立网络请求（内联排版）",
+      "pass": true,
+      "detail": "{\"formulaReqs\":0,\"payloadBytes\":503}"
+    },
+    {
+      "name": "F1 冷启动承载主包已实际传输（非零）",
+      "pass": true,
+      "detail": "[{\"file\":\"index-lUxpJ_Kw.js\",\"transferSize\":230994,\"encodedBodySize\":230694,\"decodedBodySize\":230694},{\"file\":\"index-DXN75Aak.css\",\"transferSize\":19555,\"encodedBodySize\":19255,\"decodedBodySize\":19255}]"
+    },
+    {
+      "name": "F1 全程无页面脚本错误",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "F2 C19 首个正确排版等待 ≤500ms",
+      "pass": true,
+      "detail": "{\"c19FirstReady\":90}"
+    },
+    {
+      "name": "F2 六次反复改字号每次可读 ≤500ms",
+      "pass": true,
+      "detail": "{\"switchWaits\":[31,30,28,27,28,28],\"max\":31,\"avg\":29}"
+    },
+    {
+      "name": "F2 全部字号/换题状态下正文与公式板均无横向溢出",
+      "pass": true,
+      "detail": "{\"c19X\":{\"docSW\":390},\"d19\":{\"docSW\":390}}"
+    },
+    {
+      "name": "F2 含嵌套分数在内分子/分母归属始终正确",
+      "pass": true,
+      "detail": "{\"c19Nested\":4,\"d19Nested\":1}"
+    },
+    {
+      "name": "F2 切到 D19 为全新挂载且读序为原式+三续行",
+      "pass": true,
+      "detail": "[\"原式\",\"续行① · 两边同乘 x\",\"续行②\",\"续行③ · 两边同乘 9/5\"]"
+    },
+    {
+      "name": "F2 D19 续行①②③均带等号连接符、原式无连接符",
+      "pass": true,
+      "detail": "[null,\"=\",\"=\",\"=\"]"
+    },
+    {
+      "name": "F2 字号偏好随换题保持（D19 继承 C19 末档 normal）",
+      "pass": true,
+      "detail": "{\"d19Level\":\"normal\"}"
+    },
+    {
+      "name": "F2 D19 改字号等待 ≤500ms",
+      "pass": true,
+      "detail": "[32,32]"
+    },
+    {
+      "name": "F2 切回已见 C19 的等待 ≤500ms 且排版属于 C19",
+      "pass": true,
+      "detail": "{\"clickT\":1950,\"readyT\":2009,\"waitMs\":60,\"mountToPaintMs\":28}"
+    },
+    {
+      "name": "F2 C19 读序为原式/续行①/续行②三行",
+      "pass": true,
+      "detail": "[\"原式\",\"续行①\",\"续行②\"]"
+    },
+    {
+      "name": "F2 快速交替换题后最终画面属于最后选择的 D19",
+      "pass": true,
+      "detail": "{\"cardKey\":\"D19\"}"
+    },
+    {
+      "name": "F2 灯箱横看时正文不横向溢出",
+      "pass": true,
+      "detail": "{\"docSW\":390}"
+    },
+    {
+      "name": "F2 灯箱内可横向查看全长（轨道宽于视窗且可滚动）",
+      "pass": true,
+      "detail": "{\"trackSW\":824,\"boardCW\":362,\"scrollLeft\":260}"
+    },
+    {
+      "name": "F2 灯箱打开期间答案框位置/宽度不变且未禁用",
+      "pass": true,
+      "detail": "{\"before\":{\"top\":2098,\"width\":332,\"disabled\":false},\"lightbox\":{\"top\":2098,\"width\":332}}"
+    },
+    {
+      "name": "F2 灯箱打开焦点在关闭键、Esc 关闭后焦点回横看按钮且锁滚解除",
+      "pass": true,
+      "detail": "{\"lightbox\":{\"docScrollWidth\":390,\"trackScrollWidth\":824,\"boardClientWidth\":362,\"fullLengthScrollable\":true,\"steps\":3,\"answerTop\":2098,\"answerWidth\":332,\"bodyLocked\":true,\"focusOnClose\":true},\"afterClose\":{\"gone\":true,\"focusBackToOpen\":true,\"bodyUnlocked\":true,\"docScrollWidth\":390}}"
+    },
+    {
+      "name": "F2 灯箱关闭后答案框可聚焦且草稿写入 C19 独立键",
+      "pass": true,
+      "detail": "{\"answerFocusAfter\":true,\"formulaDraft\":\"大式轮作答：续行②通分分母 3240，嵌套分数上下归属核对无误。\"}"
+    },
+    {
+      "name": "F2 全程无页面脚本错误",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}

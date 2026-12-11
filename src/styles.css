@@ -38,6 +38,13 @@ body {
   padding: 0;
 }
 
+/* 窄屏纪律：任何子元素超标都不允许把正文顶出横向滚动（公式板内部自行换行、灯箱内部自行横滚）。 */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 body {
   min-height: 100vh;
   background:
@@ -1093,4 +1100,421 @@ textarea:focus-visible {
   .btn {
     transition: none;
   }
+}
+
+/* ===================================================================== */
+/* 公式题（窄屏大字专项）                                                  */
+/* 关键纪律：                                                              */
+/*  1) 字号只通过 board 的 data-font-level 切换 CSS 变量，不搬 DOM；       */
+/*  2) 分数是原子 flex 列，分子/分母两个容器永不相交，归属不随字号改变；     */
+/*  3) 板内 flex-wrap 换行 + min-width:0，390px 只向下生长、不横向溢出；   */
+/*  4) 全长横看是 fixed 灯箱，横滚只发生在灯箱内部，答案框不位移。          */
+/* ===================================================================== */
+
+.formula-viewer {
+  margin: 4px 0 22px;
+  border: 1px solid #b9d6dd;
+  border-radius: 14px;
+  background: #fcfefe;
+  padding: 14px 14px 16px;
+  min-width: 0;
+}
+
+.formula-title {
+  margin: 0 0 10px;
+  font-size: 17px;
+  color: var(--teal-800);
+}
+
+.formula-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.formula-toolbar-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--teal-800);
+}
+
+.formula-font-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.formula-font-btn,
+.formula-fullview-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 2px solid var(--teal-700);
+  background: #fff;
+  color: var(--teal-800);
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.formula-font-btn.is-active {
+  background: var(--teal-700);
+  color: #fff;
+}
+
+.formula-fullview-btn {
+  margin-left: auto;
+  background: var(--teal-50);
+}
+
+/* 三档字号：只改变量。1em 基准随档位放大，分数内部全部用 em 相对缩放。 */
+.formula-board {
+  --fm-size: 18px;
+  --fm-gap: 0.32em;
+  --fm-bar: 0.09em;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  padding: 14px 12px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden; /* 内容靠换行收束，绝不向正文方向外溢 */
+  font-size: var(--fm-size);
+  line-height: 1.35;
+}
+
+.formula-board[data-font-level="normal"] {
+  --fm-size: 18px;
+}
+
+.formula-board[data-font-level="large"] {
+  --fm-size: 27px;
+}
+
+.formula-board[data-font-level="xlarge"] {
+  --fm-size: 34px;
+}
+
+.fm-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+  min-width: 0;
+}
+
+.fm-step {
+  display: grid;
+  grid-template-columns: minmax(76px, auto) minmax(0, 1fr);
+  gap: 6px 10px;
+  align-items: start;
+  padding-bottom: 0.55em;
+  border-bottom: 1px dashed #d8e6e5;
+  min-width: 0;
+}
+
+.fm-step:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.fm-step-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 0.25em;
+}
+
+.fm-step-lead {
+  display: inline-block;
+  font-size: 0.52em;
+  font-weight: 800;
+  color: #fff;
+  background: var(--teal-600);
+  border-radius: 999px;
+  padding: 0.28em 0.7em;
+  white-space: nowrap;
+  align-self: start;
+}
+
+.fm-step-connector {
+  font-size: 0.72em;
+  font-weight: 900;
+  color: var(--amber);
+  padding-left: 0.2em;
+}
+
+/* 公式行：允许在节点间换行，但单个分数（原子）永远不拆。 */
+.fm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em var(--fm-gap);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fm-num {
+  font-family: "STIX Two Text", "Cambria Math", "Times New Roman", "Noto Serif CJK SC", serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.fm-op {
+  font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  font-weight: 700;
+  color: var(--teal-800);
+  padding: 0 0.08em;
+}
+
+/* 原子分数：整列 flex，不换行、不收缩到拆裂；嵌套时整体按 em 缩小以留出层次。 */
+.fm-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  padding: 0.12em 0.18em;
+  max-width: 100%;
+}
+
+.fm-frac-part {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28em;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* 分子与分母是两个互不相交的容器；中间分数线把上下归属钉死。 */
+.fm-frac-bar {
+  display: block;
+  width: 100%;
+  min-width: 0.9em;
+  height: var(--fm-bar);
+  margin: 0.16em 0;
+  background: var(--teal-900);
+  border-radius: 999px;
+}
+
+.fm-frac-num {
+  order: 0;
+}
+
+.fm-frac-den {
+  order: 2;
+}
+
+/* 嵌套分数视觉缩小一档，保证深层分子/分母仍可辨认且不把行宽撑爆。 */
+.fm-frac[data-frac-depth="1"] {
+  font-size: 0.82em;
+}
+
+.fm-frac[data-frac-depth="2"] {
+  font-size: 0.7em;
+}
+
+.fm-frac[data-frac-depth="3"] {
+  font-size: 0.62em;
+}
+
+.formula-meta {
+  margin: 10px 2px 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.formula-payload {
+  font-weight: 700;
+  color: var(--teal-700);
+}
+
+.formula-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 全长横看灯箱（position:fixed，脱离正文流，答案框不被推走） ---------- */
+
+.fullview {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(10, 30, 38, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 14px;
+}
+
+.fullview-inner {
+  width: min(960px, 100%);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.fullview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--teal-700);
+  color: #fff;
+  font-size: 14.5px;
+}
+
+.fullview-close {
+  flex: none;
+  min-height: 42px;
+  padding: 6px 16px;
+  border-radius: 10px;
+  border: 2px solid #fff;
+  background: #fff;
+  color: var(--teal-800);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* 横滚严格限制在灯箱视窗内；body 已锁滚，正文一行都不会移动。 */
+.fullview-board {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px;
+  background: #fcfefe;
+}
+
+.fullview-track {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 28px;
+  align-items: flex-start;
+  min-width: max-content;
+  padding-bottom: 8px;
+}
+
+.fullview-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: none;
+  max-width: none;
+}
+
+.fullview-step .fm-step-lead {
+  font-size: 13px;
+}
+
+/* 灯箱内不换行：整条式子按全长铺开，超出部分在灯箱内左右滑动查看。 */
+.fm-row-flat {
+  flex-wrap: nowrap;
+  max-width: none;
+  font-size: 26px;
+}
+
+.fm-connector-large {
+  font-size: 1.05em;
+}
+
+body[data-fullview-open="1"] {
+  overflow: hidden;
+}
+
+/* ---------- 公式题在窄屏下的进一步收束 ---------- */
+
+@media (max-width: 640px) {
+  .formula-viewer {
+    padding: 12px 10px 14px;
+  }
+
+  .formula-fullview-btn {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .fm-step {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .fm-step-head {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .formula-board[data-font-level="xlarge"] {
+    --fm-size: 31px;
+  }
+
+  .fullview-header {
+    font-size: 13px;
+  }
+
+  .fm-row-flat {
+    font-size: 22px;
+  }
+}
+
+/* ---------- 公式题导航与目录分区 ---------- */
+
+.top-nav-divider {
+  width: 1px;
+  align-self: stretch;
+  min-height: 30px;
+  background: var(--line);
+}
+
+@media (max-width: 640px) {
+  .top-nav-divider {
+    display: none;
+  }
+}
+
+.nav-formula-btn {
+  border-color: var(--amber);
+  color: #7a4e07;
+}
+
+.nav-formula-btn.is-current {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #fff;
+}
+
+.catalog-section-title {
+  margin: 22px 0 12px;
+  font-size: 18px;
+  color: var(--teal-800);
+}
+
+.catalog-card-formula {
+  border-color: #ecd3a3;
+}
+
+.catalog-card-formula:hover {
+  border-color: var(--amber);
 }

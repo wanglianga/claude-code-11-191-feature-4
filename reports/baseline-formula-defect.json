@@ -1,0 +1,36 @@
+{
+  "oldSampleHost": "http://127.0.0.1:8765/?case=4",
+  "viewportCssPx": 390,
+  "defect1_numeratorRelocation": {
+    "before": {
+      "firstChildText": "3",
+      "childTagOrder": [
+        "mn",
+        "mn"
+      ],
+      "childCount": 2
+    },
+    "afterLargeClick": {
+      "firstChildText": "5",
+      "lastChildText": "3",
+      "childTagOrder": [
+        "mn",
+        "mn"
+      ],
+      "childCount": 2
+    },
+    "reproduced": true,
+    "explanation": "旧 math.ts 在大字回调中执行 mfrac.append(mfrac.children[0])，分子行被挪到分母行之后，分子/分母上下错位"
+  },
+  "defect2_longFormulaHorizontalOverflow": {
+    "viewport": 390,
+    "docScrollWidth": 862,
+    "pageHorizontalOverflow": true,
+    "formulaWidth": 314,
+    "mathScrollWidth": 824,
+    "nowrap": "nowrap",
+    "reproduced": true,
+    "explanation": "长式为单条 white-space:nowrap 的 MathML，390px 宽下伸出屏外，正文产生横向滚动"
+  },
+  "pageErrors": []
+}

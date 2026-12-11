@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "平板数学练习册（React + TypeScript + Vite 静态发布版）：分册题号入口、按题隔离草稿、几何参考线分层按需加载与验收测量",
+  "description": "平板数学练习册（React + TypeScript + Vite 静态发布版）：分册题号入口、按题隔离草稿、几何参考线分层按需加载，以及窄屏大字公式题（结构化分数、续行读序、长式灯箱横看）",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "figures": "node scripts/build-figure-layers.mjs",
@@ -12,7 +12,9 @@
     "preview": "vite preview --host 127.0.0.1",
     "serve": "node scripts/serve-dist.mjs",
     "verify": "node scripts/verify-e2e.mjs",
-    "acceptance": "npm run build && npm run verify"
+    "verify:formula": "node scripts/verify-formula.mjs",
+    "repro:baseline-formula": "node scripts/repro-baseline-formula.mjs",
+    "acceptance": "npm run build && npm run verify && npm run verify:formula"
   },
   "dependencies": {
     "react": "19.1.0",
